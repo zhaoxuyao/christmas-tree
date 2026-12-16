@@ -55,8 +55,8 @@ You can **tap/click once anywhere during the build to skip it** and jump straigh
 
 ```js
 const CONFIG = {
-  name:     '俺妮',                         // salutation (highlighted in gold)
-  message:  '要天天开心 · 圣诞节快乐',          // blessing text, rendered as "俺妮，要天天开心 · 圣诞节快乐"
+  name:     '圣诞快乐',                         // salutation (highlighted in gold)
+  message:  '愿你平安喜乐 · 万事顺遂',          // blessing text, rendered as "圣诞快乐，愿你平安喜乐 · 万事顺遂"
   showFrame: false,                      // the photo frame at the tree core: false = tree only (current setting)
   photoUrl: '',                          // when showFrame = true, put an image URL here → shown in the frame; empty = warm bokeh
   particleScale: 1,                      // particle density multiplier (set 0.6 on phones)

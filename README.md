@@ -1,108 +1,116 @@
-# Aurora Noël · 3D 粒子圣诞树
+# Aurora Noël · 3D Particle Christmas Tree
 
-参考一组抖音截图里那棵「会发光的粒子圣诞树」复刻的单文件网页：**打开后先看它被一颗颗米粒大小的光点自动搭出来 —— 从树尖那颗星开始，一整条螺旋气流边向下旋转边落位，搭完之后再展开一片流动的彩色珠光**，最后进入展示状态。
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://zhaoxuyao.github.io/christmas-tree/)
+[![Single File](https://img.shields.io/badge/single%20file-index.html-blue)](index.html)
+[![No Dependencies](https://img.shields.io/badge/dependencies-none-lightgrey)](index.html)
 
-- 全部代码在 `index.html` 一个文件里，**不依赖任何 CDN / 图片 / 字体**，双击就能离线打开。
-- 3D 画面是手写的 WebGL1（没有 three.js），粒子、贴图、音乐全部程序化生成。
+A single-file web page recreating the glowing particle Christmas tree from a set of Douyin screenshots: open it and watch the tree **assemble itself grain by grain** — starting from the star on top, a spiral stream of particles rotating downward into place — then a **flowing wash of colour** sweeps across the tree, and finally the scene settles into its showcase state.
 
-## 怎么打开
+> 中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
-1. 双击 `index.html`（推荐用 **Microsoft Edge**，Chrome 打不开的原因是本机策略，浏览器本身都支持）。
-2. 第一次听到声音前需要点一下页面（浏览器的自动播放限制），点左下角的 `Jingle Bells` 也能手动开关音乐。
+**Live demo:** https://zhaoxuyao.github.io/christmas-tree/
 
-## 打开后会发生什么（约 6 秒）
+- Everything lives in **one `index.html`** — no CDN, no images, no fonts, no build step. Double-click and it runs offline.
+- The 3D is **hand-written WebGL1** (no three.js). Particles, textures and the music are all generated procedurally at runtime.
 
-| 时间 | 场景 |
+## How to open
+
+1. Double-click `index.html` (or open it in any modern desktop browser: Edge / Chrome / Firefox / Safari).
+2. Browsers require a click before audio is allowed — click anywhere once. The `Jingle Bells` pill at the bottom-left also toggles the music manually.
+
+## What happens after opening (~6 seconds)
+
+| Time | Scene |
 |---|---|
-| 0.0 s | 夜色、远山、雪尘，左上角小标题先浮出来 |
-| 0.1 – 1.0 s | 树顶那颗星先亮起来，带一圈十字星芒 |
-| 0.3 – 3.3 s | **自动搭建 · 自上而下螺旋落位**：不是从底下往上垒，而是从树尖开始 —— 一整圈粒子从树尖上方由远及近盘旋下来，一边绕树轴转、一边收到自己那一层的高度和半径上，波前斜着往下走，所以搭出来的过程本身就是一个旋转的螺旋。飞行途中偏冷蓝、略透明，落位那一刻恢复本色（冰蓝 / 白 / 薄荷 / 湖青 / 薰衣草紫 / 金 / 琥珀 / 玫红 + 松针墨绿 / 祖母绿 / 嫩芽绿共十三色随机） |
-| 2.2 – 3.8 s | 螺旋光带自上而下缠绕出来 |
-| 2.8 – 4.2 s | 悬空礼物盒从斜上方飞入各自轨道，**树上挂着的 132 个小礼盒**同时就位，之后一直轻轻晃 |
-| 3.1 – 5.3 s | **颜色多样化**：颜色从树尖开始向下一层层铺开，色相按「绕树的角度 + 高度」取，于是整棵树表面浮起一条缓慢流动的彩虹光带（左青绿 / 右品红 / 顶暖金那种感觉），每颗粒子还会各自呼吸闪烁 |
-| 2.6 – 5.6 s | 镜头缓缓推近（从略高略远处） |
-| 5.6 s 之后 | **展示**：慢速环绕、粒子呼吸、雪、光斑，可以自由拖动 |
+| 0.0 s | Night sky, distant ridge, drifting snow dust; the small title fades in at the top-left |
+| 0.1 – 1.0 s | The star on top lights up, with a cross-shaped flare |
+| 0.3 – 3.3 s | **Auto-build · spiral descent from the top**: instead of stacking upward from the base, a whole ring of particles spirals down from above the tree tip — rotating around the tree axis while settling into its own height and radius, so the sweeping front itself is a rotating helix. In flight the particles are cool-blue and slightly transparent; on landing they return to their own colours (ice blue / white / mint / lake cyan / lavender / gold / amber / rose + pine dark green / emerald / sprout green — 13 colours at random) |
+| 2.2 – 3.8 s | Spiral light ribbons wrap around the tree from top to bottom |
+| 2.8 – 4.2 s | Floating gift boxes fly in from above onto their orbits, while **132 small gift boxes settle on the tree** and then sway gently |
+| 3.1 – 5.3 s | **Colour diversity**: colours unfold from the tip downward. Hue is chosen by *angle around the tree + height* (not randomly per particle), so the whole surface carries a slowly drifting rainbow sheen (cyan-green left / magenta right / warm gold top) — and every particle also breathes and twinkles on its own |
+| 2.6 – 5.6 s | Camera slowly dollies in (from slightly higher and farther) |
+| After 5.6 s | **Showcase**: slow orbit, particle breathing, snow, bokeh — free to drag and explore |
 
-搭建过程中**轻点一下屏幕即可跳过**，直接看成品。
+You can **tap/click once anywhere during the build to skip it** and jump straight to the finished tree.
 
-## 交互
+## Interactions
 
-| 操作 | 效果 |
+| Action | Effect |
 |---|---|
-| 拖动 / 单指划动 | 旋转视角 |
-| 滚轮 / 双指捏合 | 推拉镜头（9–38） |
-| 双击 | 视角复位 |
-| 鼠标移动 | 轻微视差 |
-| 左下角胶囊 | 播放 / 停止 Jingle Bells（Web Audio 实时合成的音乐盒音色 + 混响） |
-| 右下角三个圆钮 | 雪开 / 关、保存当前画面为 PNG、全屏 |
-| **点礼盒** | **拆开盒子：盒子"啵"一下弹开，上方冒出祝福气泡，同时有一圈小涟漪。鼠标移到礼盒上会变成手型并微微放大，告诉你这里能点** |
-| 空格 | 播放 / 停止音乐 |
-| 键盘 `Esc` | 退出全屏（浏览器原生行为） |
+| Drag / one-finger swipe | Orbit the camera |
+| Mouse wheel / pinch | Dolly (distance 9 – 38) |
+| Double-click / double-tap | Reset the view |
+| Move the mouse | Subtle parallax |
+| Bottom-left pill | Play / stop Jingle Bells (Web Audio synthesized music-box timbre + reverb) |
+| Three buttons bottom-right | Snow on/off, save the current frame as PNG, fullscreen |
+| **Click a gift box** | **Open it: the box pops, a blessing bubble appears above it, plus a small ripple. Hovering a box turns the cursor into a pointer and scales it up slightly** |
+| Space | Play / stop the music |
+| `Esc` | Exit fullscreen (native browser behaviour) |
 
-> **点击 / 轻点画面**：以点到的位置为原点，发出一圈向外扩散的粒子冲击波 —— 波前是一道薄薄的光壳，经过的地方粒子被顶开、瞬间提亮，后面拖一层余波，整片粒子还会上下轻颤；连续点就是连续震。搭建阶段轻点则会直接跳到成品。
+> **Click / tap anywhere**: a particle shockwave radiates from the clicked point — the front is a thin shell of light that pushes particles away, briefly brightens them and leaves a trailing wake, while the whole field shivers vertically. Click repeatedly for repeated waves. During the build, a click skips to the finished tree instead.
 >
-> **点礼盒（树上 132 个小的 + 空中 16 个大的都算）**：盒子先"啵"地弹一下，上方浮出气泡，写一句祝福，7 秒后自动收；点空白处立即收起。每个礼盒的祝福是固定的（按编号取），14 句循环使用。
+> **Gift boxes** (132 small ones on the tree + 16 big ones in the air): a box pops first, then a bubble shows a blessing above it for 7 seconds; click empty space to dismiss it. Each box has a fixed blessing (indexed by box number), cycling through 14 lines.
 
-## 想改成自己的（只改文件开头 `CONFIG`）
+## Make it your own (edit the `CONFIG` at the top of the file only)
 
 ```js
 const CONFIG = {
-  name:     '俺妮',                         // 称呼（金色高亮）
-  message:  '要天天开心 · 圣诞节快乐',          // 祝福语正文，会渲染成「俺妮，要天天开心 · 圣诞节快乐」
-  showFrame: false,                      // 树心那张相框：false = 只留圣诞树（当前设置）
-  photoUrl: '',                          // showFrame = true 时填图片地址 → 相框里显示它；留空则用暖色光斑
-  particleScale: 1,                      // 粒子密度倍率（手机可设 0.6）
-  autoRotate:   0.05,                    // 自动旋转速度（0 = 不转）
-  treeHeight:   10,                      // 树高
-  treeRadius:   4.2,                     // 树底半径（越大越胖）
+  name:     '俺妮',                         // salutation (highlighted in gold)
+  message:  '要天天开心 · 圣诞节快乐',          // blessing text, rendered as "俺妮，要天天开心 · 圣诞节快乐"
+  showFrame: false,                      // the photo frame at the tree core: false = tree only (current setting)
+  photoUrl: '',                          // when showFrame = true, put an image URL here → shown in the frame; empty = warm bokeh
+  particleScale: 1,                      // particle density multiplier (set 0.6 on phones)
+  autoRotate:   0.05,                    // auto-rotate speed in rad/s (0 = off)
+  treeHeight:   10,                      // tree height
+  treeRadius:   4.2,                     // base radius (bigger = fatter tree)
   snow:         true,
-  musicOnStart: false                    // true = 点一下页面自动开始放音乐
+  musicOnStart: false                    // true = start the music on the first click
 }
 ```
 
-想改时间节奏，找 `TL` 这个表，里面每个阶段的 `[开始秒, 结束秒]` 都能直接调：
+To change the timing, edit the `TL` table — every stage's `[start, end]` in seconds can be tuned directly:
 
 ```js
 const TL = {
-  star:   [0.10, 0.95],   // 星火点亮
-  build:  [0.30, 3.30],   // 自上而下螺旋搭建
-  color:  [3.05, 5.30],   // 颜色多样化（自树尖向下铺开）
-  ribbon: [2.15, 3.75],   // 螺旋光带
-  gift:   [2.75, 4.15],   // 礼物飞入
-  frame:  [3.45, 4.55],   // 相框点亮（showFrame = false 时不生效）
-  snow:   [0.80, 3.60],   // 雪
-  settle: [2.60, 5.60]    // 镜头推近
+  star:   [0.10, 0.95],   // star lights up
+  build:  [0.30, 3.30],   // top-down spiral build
+  color:  [3.05, 5.30],   // colour diversity (unfolds from the tip downward)
+  ribbon: [2.15, 3.75],   // spiral light ribbons
+  gift:   [2.75, 4.15],   // gifts fly in
+  frame:  [3.45, 4.55],   // photo frame lights up (inactive when showFrame = false)
+  snow:   [0.80, 3.60],   // snow
+  settle: [2.60, 5.60]    // camera dolly-in
 };
 ```
 
-## 调试用 URL 参数
+## Debug URL parameters
 
-- `index.html?skip=1` —— 跳过搭建，直接看成品
-- `index.html?t=3.2` —— 定格在第 3.2 秒的画面（截图对照用）
-- `index.html?fz=3.6` —— 把中央相框放大 3.6 倍，方便看贴图细节（需要 `showFrame: true`，当前默认关闭）
-- `index.html?t=8&click=0.5,0.55&pt=0.55` —— 在画面 50% / 55% 处触发一次点击冲击波，并定格在波发出后 0.55 秒
-- `index.html?t=9&lod=1` —— 锁定全量粒子（不自动降级），截图对照用
-- `index.html?t=9&autotap=1` —— 自动拆开一个屏幕内的礼盒，方便检查气泡样式
-- `index.html?t=9&autotap=1&tapoff=40` —— 在礼盒中心偏 40px 处"点击"，用来量热区半径（控制台打印 HIT/MISS）
+- `index.html?skip=1` — skip the build, jump straight to the finished tree
+- `index.html?t=3.2` — freeze at the 3.2-second frame (for screenshot comparisons)
+- `index.html?fz=3.6` — zoom the central photo frame 3.6× to inspect its texture (requires `showFrame: true`, off by default)
+- `index.html?t=8&click=0.5,0.55&pt=0.55` — trigger one shockwave at 50% / 55% of the viewport, frozen 0.55 s after it fires
+- `index.html?t=9&lod=1` — lock full particle count (no auto-degrade), for screenshot comparisons
+- `index.html?t=9&autotap=1` — automatically open one on-screen gift box to check the bubble style
+- `index.html?t=9&autotap=1&tapoff=40` — "click" 40 px off the box centre to measure the hit radius (prints HIT/MISS to the console)
 
-## 技术要点
+## Technical notes
 
-- **粒子**：树体约 5.2 万点 + 约 1.7 万颗松针（成簇生成）+ 垂枝 / 螺旋光带 / 星群 / 浮尘 / 反光 / 雪 / 光斑 / 52 颗彩球挂饰 / 148 个礼盒，合计约 9 万点，全部走一次 `drawArrays(POINTS)`，加法混合 + 圆形 sprite，点尺寸按投影透视缩放。
-- **颜色**：加权色池取色（13 色，其中绿色系占 26%），再按高度做冷暖过渡（底部偏金 / 琥珀，顶部偏青 / 紫），单颗做抖动 + 饱和度提升（`satC`，因为加法混合很容易糊成白色），另有 5% 更大更亮的"彩灯"颗粒。
-- **绿色元素**：① 约 1.7 万颗松针粒子成簇贴在锥面上，从墨绿到嫩芽绿，让树体真的是冷杉的绿；② 52 颗会发光的小彩球挂饰（祖母绿 / 金 / 玫红，带外发光）；③ 三条螺旋光带里有一条改成冬青绿；④ 天空上半部加了一层绿色极光帘；⑤ 礼物包装纸带两款墨绿。
-- **搭建动画（自上而下螺旋）**：每颗粒子带 `aGrow`（0 = 树底，1 = 树尖）与绕树角度。着色器里先算 `delay = gh*0.78 + angP*0.20 + 抖动`（`gh = 1-aGrow`，所以树尖 delay 最小、先成形），由 `uBuild` 算出到达系数 `e`；未落位的粒子放在「自己位置上方 1.15–2.1 单位、半径放大 22%–56%、绕轴多转 0.55–1.1 圈」的螺旋点上，随 `e` 一起向自己该在的位置旋转收拢，飞行途中偏冷蓝、尺寸偏小、透明度偏低。
-- **颜色多样化**：`uColorMix` 从 0 推到 1 的过程中，色相取 `fract(角度*0.85 + 高度*0.085 + 时间*0.075 + 每粒微抖)` —— 关键是**色相按位置取而不是按粒子随机取**，相邻粒子颜色接近，加法混合叠起来才不会一律糊成白色，于是整棵树浮现一条缓慢流动的彩虹光带；`cm` 里再乘一个按高度递减的系数，颜色就从树尖往下铺开。背景光斑 / 雪 / 浮尘 / 星芒不参与变色（`drawCloud` 的 `colorMix` 参数逐层控制），只有树、垂枝、松针、光带、彩球、地面倒影会变色。
-- **点击冲击波**：鼠标点先换算成"过树心、平行于屏幕"的平面上的一点（`emitPulse`，用当帧相机基向量做射线与平面求交），再作为 uniform 传给顶点着色器；着色器算每个粒子到波心的距离，用高斯环 `exp(-((d-R)*2.1)²)` 做位移和提亮（环要薄，太厚整棵树会被顶散成一团白光），外加一个随距离衰减的余波项和高频抖动，合起来就是"粒子震荡"。
-- **辉光**：场景先渲到 FBO → 亮部提取（阈值 0.29）→ 两轮可分离高斯（第二遍半径 2.6×）→ ACES 色调映射 + 冷调偏移 + 暗角 + 胶片颗粒，合成到屏幕。
-- **贴图**：光晕、十字星芒、礼物包装纸全部是 Canvas 2D 现场画的，没有任何外部资源。
-- **相框（已关闭）**：代码还在，`CONFIG.showFrame = false` 时 `frameA` 直接给 0，相框的发光片、两块四边形和"被挡住就点不到"的命中排除全部自动跳过。要重新打开：`showFrame: true`，再把照片以 data URL 塞进 `window.PHOTO_DATA`（本地 `file://` 打开时外链图片会污染 canvas，必须内嵌）。相框贴图是 1024×1024 的 2 的幂尺寸、画面 4:5 居中，用 UV 子矩形只采样中间那条，照片缩到 150 像素宽也不会有摩尔纹。
-- **祝福气泡**：礼盒的世界坐标每帧存在 `g._wp` 上，点击时把 1600 多个候选盒投影到屏幕做半径判定（优先最近），气泡是一个 `position:fixed` 的 DOM 卡片，每帧跟着对应礼盒的投影位置移动，所以拖动旋转时它也会跟着礼盒走。
-- **音乐**：Web Audio 现场合成《Jingle Bells》，三角波音乐盒音色 + 生成的卷积混响，不需要音频文件。
-- **自适应性能**：每秒统计一次帧率，掉到 38 fps 以下自动降低粒子绘制比例（最低 45%），回到 55 fps 以上再逐步恢复。
+- **Particles**: ~52k tree points + ~17k pine needles (generated in clusters) + drooping branches / spiral ribbons / star cluster / dust / reflections / snow / bokeh / 52 glowing baubles / 148 gift boxes — about 90k points in total, all drawn with a single `drawArrays(POINTS)`, additive blending, round sprites, point size scaled by perspective.
+- **Colour**: weighted palette pick (13 colours, greens ~26%), then a warm/cool shift by height (gold/amber at the base, cyan/violet at the top), per-particle jitter and saturation boost (`satC`, because additive blending washes out to white easily), plus 5% larger/brighter "fairy light" particles.
+- **Green elements**: ① ~17k pine-needle particles in clusters on the cone surface, dark green to sprout green, so the tree really is a fir; ② 52 small glowing baubles (emerald / gold / rose, with outer glow); ③ one of the three spiral ribbons is holly green; ④ a green aurora curtain over the upper sky; ⑤ two gift papers in dark green.
+- **Build animation (top-down spiral)**: every particle carries `aGrow` (0 = base, 1 = tip) and an angle around the tree. The shader computes `delay = gh*0.78 + angP*0.20 + jitter` (`gh = 1-aGrow`, so the tip has the smallest delay and forms first), and `uBuild` yields the arrival factor `e`. Before landing, a particle sits at "its own position + 1.15–2.1 units up, radius ×1.22–1.56, rotated 0.55–1.1 extra turns around the axis" and spirals into place as `e` goes 0→1; in flight it is cool-blue, smaller and more transparent.
+- **Colour diversity**: as `uColorMix` goes 0→1, hue = `fract(angle*0.85 + height*0.085 + time*0.075 + per-particle jitter)`. The key point: **hue depends on position, not on a random seed**, so neighbouring particles share similar colours and additive blending does not wash everything to white — the tree gets a slowly flowing rainbow band, and `cm` is multiplied by a height-decreasing factor so colour unfolds from the tip downward. Background bokeh / snow / dust / star do not take part (the `colorMix` argument of `drawCloud` controls this per layer); only the tree, drooping branches, pine needles, ribbons, baubles and ground reflections change colour.
+- **Click shockwave**: pointer coordinates are converted to a point on the plane through the tree core parallel to the screen (`emitPulse`, ray/plane intersection using the current camera basis), then passed as uniforms. The vertex shader computes each particle's distance `d` to the origin and uses a Gaussian ring `exp(-((d-R)*2.1)²)` for displacement and brightening (keep the ring thin — too thick and the whole tree is blown apart into white light), plus a distance-decaying wake and high-frequency jitter — together the "particle quake".
+- **Bloom**: scene renders to an FBO → bright-pass (threshold 0.31) → two separable Gaussian passes (second pass radius 2.6×) → ACES tone mapping + cool shift + vignette + film grain, composited to screen.
+- **Textures**: glow, cross flare and gift wrapping paper are all drawn with Canvas 2D on the fly — no external assets at all.
+- **Photo frame (currently off)**: the code is still there; with `CONFIG.showFrame = false` `frameA` is forced to 0, so the frame's glow quad, the two quads and the "hidden by the frame ⇒ unclickable" hit exclusion all skip automatically. To re-enable: `showFrame: true` and put a photo as a data URL into `window.PHOTO_DATA` (with `file://`, external images taint the canvas, so it must be embedded). The frame texture is 1024×1024 (power-of-two) with a 4:5 picture centred; a UV sub-rect samples only the middle strip, so no moiré even at 150 px width.
+- **Blessing bubble**: every gift box's world position is stored on `g._wp` each frame; on click, 1600+ candidate boxes are projected to screen for a radius test (nearest first). The bubble is a `position:fixed` DOM card that follows the box's projected position each frame, so it tracks the box while you drag the view.
+- **Music**: Jingle Bells synthesized live with Web Audio — triangle-wave music-box timbre + generated convolution reverb; no audio files needed.
+- **Adaptive performance**: frame rate is sampled once per second; below 38 fps the drawn particle ratio is lowered automatically (down to 45%) and raised back above 55 fps.
 
-## 已知说明
+## Notes
 
-- **相框现在是关掉的**（`CONFIG.showFrame = false`），画面里只留圣诞树，文件里也不再内嵌任何照片（所以 `index.html` 只有约 100 KB）。想加回来：`showFrame: true`，然后把照片裁成 4:5、压到 800×1000 左右、转成 base64，填进文件开头那段 `window.PHOTO_DATA = 'data:image/jpeg;base64,...'` 即可。
-- `photoUrl` 留空（或 `showFrame = false`）时相框不会出现，也不会有任何报错。
-- 截图按钮保存的是当前 canvas 画面（不含左上角文字 UI），文件名带时间戳。
-- 文件里保留了 `?t=` / `?skip=1` / `?fz=` 三个调试参数，正常打开不受影响。
+- **The photo frame is now off** (`CONFIG.showFrame = false`): only the tree remains, and no photo is embedded in the file (that's why `index.html` is only ~100 KB). To bring it back: set `showFrame: true`, crop your photo to 4:5, compress it to about 800×1000 and convert it to base64, then paste it into the `window.PHOTO_DATA = 'data:image/jpeg;base64,...'` line near the top.
+- With `photoUrl` empty (or `showFrame = false`) the frame never appears and nothing errors.
+- The save button captures the current canvas image (without the top-left text UI), filename stamped with the time.
+- The file keeps the `?t=` / `?skip=1` / `?fz=` debug parameters; normal opening is unaffected.
